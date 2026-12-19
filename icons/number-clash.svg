@@ -1,9 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#ffd23f"/>
-  <path d="M56 56h400v200H56z" fill="#ff5b4f"/>
-  <path d="M56 256h400v200H56z" fill="#2d8cff"/>
-  <rect x="56" y="240" width="400" height="32" fill="#ffd23f"/>
-  <text x="256" y="190" font-family="Arial, sans-serif" font-size="150" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(180 256 145)">+</text>
-  <text x="256" y="420" font-family="Arial, sans-serif" font-size="150" font-weight="700" fill="#fff" text-anchor="middle">×</text>
-  <path d="M256 196l15 46h48l-39 28 15 46-39-28-39 28 15-46-39-28h48z" fill="#1f2430"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Number Clash">
+  <defs>
+    <linearGradient id="sun" x2="0.78" y2="1">
+      <stop stop-color="#ffdf63"/><stop offset="1" stop-color="#ffc32e"/>
+    </linearGradient>
+    <linearGradient id="red" x2="0.20" y2="1">
+      <stop stop-color="#ff7768"/><stop offset="1" stop-color="#ec443b"/>
+    </linearGradient>
+    <linearGradient id="blue" x2="0.20" y2="1">
+      <stop stop-color="#49aeff"/><stop offset="1" stop-color="#2276e8"/>
+    </linearGradient>
+    <pattern id="dots" width="37" height="37" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="2.5" fill="#99520c" opacity=".16"/>
+    </pattern>
+    <clipPath id="field">
+      <rect width="512" height="512" rx="110"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#field)">
+    <path fill="url(#sun)" d="M0 0h512v512H0z"/>
+    <path fill="url(#dots)" d="M0 0h512v512H0z"/>
+    <circle cx="256" cy="256" r="178" fill="#fff2a7" opacity=".72"/>
+    <circle cx="256" cy="256" r="166" fill="none" stroke="#e1a327" stroke-width="3" opacity=".45"/>
+    <path d="M104 136l12 13m-26 9 15 4m290 208 15 5m-13-22 14-6" fill="none" stroke="#d6921e" stroke-linecap="round" stroke-width="8"/>
+    <g transform="rotate(-12 176 249)">
+      <rect x="107" y="158" width="141" height="200" rx="34" fill="#8f3d27" opacity=".27"/>
+      <rect x="103" y="142" width="141" height="204" rx="34" fill="#b63a30" stroke="#222634" stroke-width="9"/>
+      <rect x="103" y="133" width="141" height="196" rx="34" fill="url(#red)" stroke="#222634" stroke-width="9"/>
+      <path d="M125 159q6-7 19-7h57" fill="none" stroke="#ffafa0" stroke-width="6" stroke-linecap="round"/>
+      <path d="M145 201c5-29 56-33 56 0 0 20-21 34-38 47l-16 16h56" fill="none" stroke="#fffaf1" stroke-linejoin="round" stroke-linecap="round" stroke-width="22"/>
+    </g>
+    <g transform="rotate(12 336 257)">
+      <rect x="266" y="174" width="141" height="201" rx="34" fill="#7b561e" opacity=".26"/>
+      <rect x="267" y="160" width="141" height="204" rx="34" fill="#1e57ae" stroke="#222634" stroke-width="9"/>
+      <rect x="267" y="151" width="141" height="196" rx="34" fill="url(#blue)" stroke="#222634" stroke-width="9"/>
+      <path d="M291 177q6-7 19-7h55" fill="none" stroke="#a4d9ff" stroke-width="6" stroke-linecap="round"/>
+      <path d="M311 208c16-19 52-13 52 8 0 14-10 23-29 25 21 0 32 9 32 23 0 23-37 29-56 10" fill="none" stroke="#fffaf1" stroke-linecap="round" stroke-linejoin="round" stroke-width="22"/>
+    </g>
+    <path d="m255 212 12 28 29 8-23 16 4 31-24-20-27 13 8-29-21-19 30-4z" fill="#252936" opacity=".22" transform="translate(2 7)"/>
+    <path d="m255 212 12 28 29 8-23 16 4 31-24-20-27 13 8-29-21-19 30-4z" fill="#fff6cc" stroke="#222634" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M234 251l19 5 11-14" fill="none" stroke="#fac247" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
 </svg>

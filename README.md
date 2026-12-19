@@ -51,3 +51,7 @@ Pending requests expire after 15 minutes, rate counters after an hour and tester
 - [neon-rail.png](https://github.com/SolimanAnas/Neon/blob/d83531dfa51202127037434b9d80e771045ed881/icons/icon-192.png) from Neon
 - [zad-al-muslim.png](https://github.com/SolimanAnas/Tasbee7/blob/3d1ef37f7811730fb668416f6c8f8dff75db06e0/icons/icon-192.png) from Tasbee7
 - [smartcare.png](https://github.com/SolimanAnas/SmartCare/blob/dda95a12aa0b015d5b65143d0338b0518b180747/icons/icon-192x192.png) from SmartCare
+
+### Installable web app
+
+On a secure deployment, supported browsers can install Beta Hub from the browser menu. Signup, verification, and deletion require a connection. The service worker only saves the public offline notice and its stylesheet; it does not cache application pages, form submissions, email addresses, verification tokens, or server responses.
