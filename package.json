@@ -1,0 +1,25 @@
+{
+  "name": "beta-hub",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.mjs",
+  "scripts": {
+    "test": "node test.mjs",
+    "start": "node server.mjs",
+    "browser": "npm run build && node browser.mjs",
+    "types": "tsc --allowJs --checkJs --noEmit --types node --skipLibCheck --strict false --module nodenext server.mjs app.js browser.mjs test.mjs",
+    "lint": "eslint *.js *.mjs",
+    "build": "node build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "eslint": "^9.39.5",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  }
+}
