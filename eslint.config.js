@@ -10,7 +10,7 @@ export default [
     },
     languageOptions: {
       globals: Object.fromEntries(
-        "console process setInterval URL URLSearchParams document location history window fetch navigator"
+        "console process setInterval clearInterval Intl URL URLSearchParams document location history window fetch navigator"
           .split(" ")
           .map((k) => [k, "readonly"]),
       ),

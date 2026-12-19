@@ -294,7 +294,7 @@ export const server = createServer(async (req, res) => {
       const file = {
         "/app.js": "text/javascript",
         "/style.css": "text/css",
-        "/sky.svg": "image/svg+xml",
+        "/vendor/motion.js": "text/javascript",
         "/icons/diwan.png": "image/png",
         "/icons/neon-rail.png": "image/png",
         "/icons/number-clash.svg": "image/svg+xml",

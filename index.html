@@ -3,19 +3,26 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width, initial-scale=1"
-  /><title>Soliman Beta Hub</title
+  /><meta name="theme-color" content="#060814" /><title>Soliman Beta Hub</title
   ><link rel="stylesheet" href="/style.css" />
   <script type="module" src="/app.js"></script>
   <body>
     <header>
       <a id="brand" dir="ltr" href="/"
-        ><svg width="34" height="36" viewBox="0 0 34 36" fill="#e9522f">
+        ><svg width="34" height="36" viewBox="0 0 34 36" fill="url(#mark)">
+          <defs>
+            <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#a78bfa" />
+              <stop offset="1" stop-color="#22d3ee" />
+            </linearGradient>
+          </defs>
           <path
             d="M1 17Q1 1 17 1H33Q33 17 17 17ZM1 35Q1 19 17 19H33Q33 35 17 35Z"
           /></svg
         >Soliman <span>Beta Hub</span></a
       ><button id="switch"></button>
     </header>
+    <div id="hero"></div>
     <main></main>
     <footer></footer>
   </body>

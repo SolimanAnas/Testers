@@ -5,9 +5,9 @@ for (const f of [
   "style.css",
   "app.js",
   "server.mjs",
-  "sky.svg",
   "migration.sql",
 ])
   copyFileSync(f, "dist/" + f);
 
 cpSync("icons", "dist/icons", { recursive: true });
+cpSync("vendor", "dist/vendor", { recursive: true });
