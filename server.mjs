@@ -295,6 +295,14 @@ export const server = createServer(async (req, res) => {
         "/app.js": "text/javascript",
         "/style.css": "text/css",
         "/vendor/motion.js": "text/javascript",
+        "/manifest.webmanifest": "application/manifest+json",
+        "/pwa.js": "text/javascript",
+        "/sw.js": "text/javascript",
+        "/offline.html": "text/html",
+        "/offline.css": "text/css",
+        "/icons/beta-hub.svg": "image/svg+xml",
+        "/icons/beta-hub-192.png": "image/png",
+        "/icons/beta-hub-512.png": "image/png",
         "/icons/diwan.png": "image/png",
         "/icons/neon-rail.png": "image/png",
         "/icons/number-clash.svg": "image/svg+xml",
@@ -315,7 +323,8 @@ export const server = createServer(async (req, res) => {
       }
       res.setHeader(
         "Content-Type",
-        (file[path] || "text/html") + "; charset=utf-8",
+        (file[path] || "text/html") +
+          (file[path]?.startsWith("image/") ? "" : "; charset=utf-8"),
       );
       res.end(readFileSync(file[path] ? path.slice(1) : "index.html"));
     }
