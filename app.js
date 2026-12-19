@@ -225,7 +225,8 @@ function addReleasedApps() {
       slug: "diwan",
       name: ["ديوان", "Diwan"],
       copy: ["مكتبة الشعر العربي", "Arabic poetry library"],
-      store: "https://play.google.com/store/apps/details?id=com.diwanlibrary.twa",
+      store:
+        "https://play.google.com/store/apps/details?id=com.diwanlibrary.twa",
       closed: true,
       website: "https://diwanlibrary.com/",
     },
@@ -238,28 +239,30 @@ function addReleasedApps() {
       website: "https://solimananas.github.io/SmartCare/",
     },
   ];
-  const visit = (url, label, name) =>
-    `<a href="${url}" aria-label="${name}: ${label}">${label}</a>`;
+  const external = svg('<path d="M8 16 16 8M8 8h8v8"/>', 15);
+  const visit = (url, label, name, kind, note = "") =>
+    `<a class="released-link ${kind}" href="${url}" aria-label="${name}: ${label}${note}">${label}${external}</a>`;
   main.insertAdjacentHTML(
     "beforeend",
     `<aside id="released" aria-labelledby="released-heading">
       <h2 id="released-heading">${t("التطبيقات وروابطها", "App links")}</h2>
-      <div class="released-grid">${released
+      <ul class="released-list">${released
         .map((app) => {
           const name = loc(app.name);
-          const storeLabel = app.closed
-            ? t("اختبار مغلق · Google Play", "Closed test · Google Play")
-            : "Google Play";
-          return `<section>
-            ${appIcon(app.slug)}<b>${name}</b><small>${loc(app.copy)}</small>
-            ${app.closed ? `<small>${t("يتطلب حساب Google معتمدًا للاختبار.", "Requires an approved Google Play tester account.")}</small>` : ""}
-            <div class="released-links">
-              ${app.store ? visit(app.store, storeLabel, name) : ""}
-              ${visit(app.website, t("الموقع", "Website"), name)}
+          const closed = t("اختبار مغلق", "Closed test");
+          return `<li class="released-row">
+            ${appIcon(app.slug)}
+            <div class="released-copy">
+              <div class="released-name"><b>${name}</b>${app.closed ? `<span class="released-status">${closed}</span>` : ""}</div>
+              <small>${app.closed ? t("يتطلب حساب Google معتمدًا للاختبار.", "Requires an approved tester account.") : loc(app.copy)}</small>
             </div>
-          </section>`;
+            <div class="released-links">
+              ${app.store ? visit(app.store, "Google Play", name, "released-play", app.closed ? ` (${closed})` : "") : ""}
+              ${visit(app.website, t("الموقع", "Website"), name, "released-web")}
+            </div>
+          </li>`;
         })
-        .join("")}</div>
+        .join("")}</ul>
     </aside>`,
   );
 }
