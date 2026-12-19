@@ -2,6 +2,14 @@
 
 Private local prototype for recruiting Google Play testers. Use fictional addresses only. Anyone at the demo can confirm any address via the mock inbox, including deletion requests. Never expose this build to a network.
 
+## Preview
+
+| Arabic                                                                        | English                                                                |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| ![Arabic signup page with right-to-left app selection](screenshots/ar390.png) | ![English signup page with the three beta apps](screenshots/en390.png) |
+
+[View the desktop screenshot](screenshots/home.png)
+
 ## Run
 
 From this folder with Node 24.22 or later, run `npm start`. No runtime packages are required. Open http://127.0.0.1:3000/ or http://127.0.0.1:3000/diwan?utm_source=youtube&utm_campaign=duel . The literal loopback host is required. For overrides copy .env.example to .env and run `node --env-file=.env server.mjs`.
