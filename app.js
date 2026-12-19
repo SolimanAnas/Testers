@@ -370,27 +370,34 @@ function showHero() {
   );
   if (!reduceMotion.matches) animateHero(hero, names.length);
 }
+// The entrance plays once per visit; a language switch swaps text in place.
+let heroIntro = true;
 function animateHero(hero, count) {
-  hero.classList.add("animate");
   const ease = [0.22, 1, 0.36, 1],
     loops = [],
-    tilt = [-5, 0, 5];
-  // Opacity and transform only: blur filters flicker on Android GPUs.
-  animate(
-    hero.querySelectorAll(".reveal"),
-    { opacity: [0, 1], y: [16, 0] },
-    { duration: 0.7, ease, delay: stagger(0.07, { startDelay: 0.25 }) },
-  );
-  hero.querySelectorAll(".floater").forEach((f, i) => {
+    tilt = [-5, 0, 5],
+    intro = heroIntro;
+  heroIntro = false;
+  if (intro) {
+    hero.classList.add("animate");
+    // Opacity and transform only: blur filters flicker on Android GPUs.
     animate(
-      f.querySelector(".float-card"),
-      {
-        opacity: [0, 1],
-        scale: [0.6, 1],
-        rotate: [tilt[i % 3] - 12, tilt[i % 3]],
-      },
-      { type: "spring", stiffness: 180, damping: 16, delay: 0.1 + i * 0.08 },
+      hero.querySelectorAll(".reveal"),
+      { opacity: [0, 1], y: [16, 0] },
+      { duration: 0.7, ease, delay: stagger(0.07, { startDelay: 0.25 }) },
     );
+  }
+  hero.querySelectorAll(".floater").forEach((f, i) => {
+    if (intro)
+      animate(
+        f.querySelector(".float-card"),
+        {
+          opacity: [0, 1],
+          scale: [0.6, 1],
+          rotate: [tilt[i % 3] - 12, tilt[i % 3]],
+        },
+        { type: "spring", stiffness: 180, damping: 16, delay: 0.1 + i * 0.08 },
+      );
     loops.push(
       animate(
         f.firstElementChild,
@@ -419,24 +426,22 @@ function animateHero(hero, count) {
       );
   const rots = Array.from(hero.querySelectorAll(".rot"));
   rots.forEach((r, i) => (r.style.opacity = i ? "0" : "1"));
-  let current = 0,
-    busy = false;
-  const timer = setInterval(async () => {
-    if (count < 2 || busy) return;
-    busy = true;
+  let current = 0;
+  // Crossfade in one grid cell so the headline never shows an empty slot.
+  const timer = setInterval(() => {
+    if (count < 2) return;
     const next = (current + 1) % count;
-    await animate(
+    animate(
       rots[current],
-      { opacity: [1, 0], y: ["0em", "-0.4em"] },
-      { duration: 0.3, ease },
+      { opacity: 0, y: "-0.35em" },
+      { duration: 0.4, ease },
     );
-    await animate(
+    animate(
       rots[next],
-      { opacity: [0, 1], y: ["0.4em", "0em"] },
-      { duration: 0.45, ease },
+      { opacity: [0, 1], y: ["0.35em", "0em"] },
+      { duration: 0.5, ease, delay: 0.12 },
     );
     current = next;
-    busy = false;
   }, 2800);
   const pause = inView(hero, () => {
     loops.forEach((a) => a.play());
