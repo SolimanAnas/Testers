@@ -6,7 +6,9 @@ Private local prototype for recruiting Google Play testers. Use fictional addres
 
 From this folder with Node 24.22 or later, run `npm start`. No runtime packages are required. Open http://127.0.0.1:3000/ or http://127.0.0.1:3000/diwan?utm_source=youtube&utm_campaign=duel . The literal loopback host is required. For overrides copy .env.example to .env and run `node --env-file=.env server.mjs`.
 
-Try tester@example.com, select Diwan and Neon and give consent. Open the simulated email and confirm explicitly. The mock link uses a fragment, expires in 15 minutes and can be used once. Choose Zad for the manual list flow. Use /privacy to erase a signup. Withdrawal removes every selection and future invitation consent. To opt back into selected apps, sign up again.
+Try tester@example.com, select Diwan and Neon Rail and give consent. Open the simulated email and confirm explicitly. The mock link uses a fragment, expires in 15 minutes and can be used once. Choose Number Clash for the manual list flow. Use /privacy to erase a signup. Withdrawal removes every selection and future invitation consent. To opt back into selected apps, sign up again.
+
+Campaign pages are /diwan, /neon-rail and /number-clash. Enrollment modes are illustrative. Zad-Al-Muslim and SmartCare are released apps displayed separately without signup or external links.
 
 The catalog in server.mjs contains synthetic artwork references and example destinations. Edit the localized copy, app.js marks and mode (group, approval, list, upcoming, closed). Missing group destinations fall back to waitlisting. The client displays simulated URLs only. Campaign sources are direct, youtube and instagram. Campaigns are none, duel and launch. Metrics count picker visits per displayed app, requests including resends, newly verified selections and simulated clicks separately. They cannot measure installs, membership or opt-ins.
 

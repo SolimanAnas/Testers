@@ -22,10 +22,24 @@ try {
       : r.abort(),
   );
   page.on("pageerror", console.error);
+  for (const slug of ["neon-rail", "number-clash"]) {
+    await page.goto(url + "/" + slug + "?lang=en");
+    await page.waitForSelector(".tile");
+    assert.deepEqual(await page.locator(".tile b").allTextContents(), [
+      "Diwan",
+      "Neon Rail",
+      "Number Clash",
+    ]);
+    assert.deepEqual(await page.locator("aside b").allTextContents(), [
+      "Zad-Al-Muslim",
+      "SmartCare",
+    ]);
+    assert(await page.isChecked("[value=" + slug + "]"));
+  }
   await page.goto(url + "/diwan?utm_source=youtube&utm_campaign=duel");
   await page.waitForSelector(".tile");
   assert(await page.isChecked("[value=diwan]"));
-  await page.click("[value=neon]");
+  await page.click("[value=neon-rail]");
   for (const lang of ["ar", "en"]) {
     if (lang === "en") await page.click("#switch");
     assert.equal(await page.locator(".tile input:checked").count(), 2);

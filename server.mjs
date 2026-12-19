@@ -25,18 +25,24 @@ export const catalog = [
     feedback: "https://forms.gle/exampleDiwan",
   },
   {
-    slug: "zad",
-    name: ["زاد", "Zad"],
-    copy: ["خطّط لوجباتك", "Plan your meals"],
-    task: ["أضف وجبة إلى خطتك.", "Add a meal to your plan."],
-    mode: "list",
+    slug: "neon-rail",
+    name: ["نيون ريل", "Neon Rail"],
+    copy: ["تفادَ الحواجز", "Dodge walls at speed"],
+    task: [
+      "انطلق على السكة وتفادَ الحواجز. هل كان التوجيه سهلًا؟",
+      "Steer around the rail to dodge walls. How responsive were the controls?",
+    ],
+    mode: "upcoming",
   },
   {
-    slug: "neon",
-    name: ["نيون", "Neon"],
-    copy: ["صمّم بألوان مضيئة", "Create glowing art"],
-    task: ["جرّب رسم خط مضيء.", "Draw a glowing line."],
-    mode: "upcoming",
+    slug: "number-clash",
+    name: ["تحدي الأرقام", "Number Clash"],
+    copy: ["مبارزة حسابية", "Duel in mental math"],
+    task: [
+      "العب جولة مع صديق على هاتف واحد. هل كان الفائز بكل نقطة واضحًا؟",
+      "Play a round with a friend on one phone. Could you tell who scored each point?",
+    ],
+    mode: "list",
   },
 ];
 export function steps(a) {

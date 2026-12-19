@@ -5,7 +5,7 @@ const { db, api, worker, catalog, steps } = await import("./server.mjs");
 const request = (name, extra = {}) =>
   api("/request", {
     ...api("/challenge", {}),
-    apps: ["diwan", "neon"],
+    apps: ["diwan", "neon-rail"],
     consent: true,
     action: "signup",
     trap: "",
@@ -51,7 +51,7 @@ test("concurrent confirmation, replay and duplicate request", async () => {
   assert.equal(n("jobs"), 1);
   worker(false, Date.now() + 31000);
   assert.equal(n("jobs"), 0);
-  const more = request("test+demo", { apps: ["zad"] });
+  const more = request("test+demo", { apps: ["number-clash"] });
   assert.equal(n("selections"), 2);
   verify(more);
   assert.equal(n("selections"), 3);

@@ -39,8 +39,8 @@ const envelope = svg(
 );
 const marks = [
   '<path fill="currentColor" stroke="none" d="M3 22 8 12Q8 3 22 2L19 8 14 10 18 10Q15 16 8 16ZM8 14 18 5 9 11Z"/>',
-  '<path d="M2 12H22Q20 21 12 21T2 12M12 12Q10 3 4 4 5 10 12 10M12 10Q13 2 20 2 20 9 12 10"/>',
   '<path stroke-width="3" d="M4 18 9 6 15 18 20 6"/>',
+  '<path stroke-width="2.4" d="M3 7h8M7 3v8M14 17h8M18 13v8M4 20 20 4"/>',
 ];
 const button = (id, text) =>
   `<button class="primary" id="${id}">${text}</button>`;
@@ -185,6 +185,11 @@ ${error}${button("send", t("أرسل رابط التأكيد", "Send verificatio
         }),
     );
   } else $("#action").value = action;
+  if (signup)
+    main.insertAdjacentHTML(
+      "beforeend",
+      `<aside><h2>${t("تطبيقات متاحة الآن", "Already released")}</h2><div><section><b>${t("زاد المسلم", "Zad-Al-Muslim")}</b><small>${t("القرآن وأدوات يومية", "Quran and daily tools")}</small></section><section><b>SmartCare</b><small>${t("التعلّم السريري", "Clinical learning")}</small></section></div></aside>`,
+    );
   $("form").onsubmit = submit;
 }
 const draft = { address: "", consent: false, future: false, trap: "" };

@@ -152,14 +152,14 @@ i {
   background: linear-gradient(140deg, #185f58, #073730);
   color: #ffdf97;
 }
-.zad {
+.number-clash {
   background: linear-gradient(130deg, #a4ba47, #438339);
 }
-.neon {
+.neon-rail {
   background: linear-gradient(125deg, #222046, #160a28);
   color: #d28bff;
 }
-.neon svg {
+.neon-rail svg {
   filter: drop-shadow(0 0 4px #a34cff);
 }
 b {
@@ -286,5 +286,38 @@ footer button {
   }
   section {
     margin: 10px auto 16px;
+  }
+}
+aside {
+  margin: 26px auto;
+  border-block: 1px solid #e4cdb6;
+  padding: 14px 0;
+}
+aside h2 {
+  font-size: 15px;
+  margin: 0 0 10px;
+  color: #804733;
+}
+aside div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+aside section {
+  margin: 0;
+  padding: 3px;
+}
+aside section + section {
+  border-inline-start: 1px solid #e4cdb6;
+}
+aside small {
+  display: block;
+}
+@media (max-width: 430px) {
+  .tile b {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  aside b {
+    font-size: 16px;
   }
 }
