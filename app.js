@@ -225,6 +225,7 @@ function addReleasedApps() {
       slug: "diwan",
       name: ["ديوان", "Diwan"],
       copy: ["مكتبة الشعر العربي", "Arabic poetry library"],
+      store: "https://play.google.com/store/apps/details?id=com.diwanlibrary.twa",
       website: "https://diwanlibrary.com/",
     },
     {
