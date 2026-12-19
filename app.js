@@ -226,6 +226,7 @@ function addReleasedApps() {
       name: ["ديوان", "Diwan"],
       copy: ["مكتبة الشعر العربي", "Arabic poetry library"],
       store: "https://play.google.com/store/apps/details?id=com.diwanlibrary.twa",
+      closed: true,
       website: "https://diwanlibrary.com/",
     },
     {
@@ -242,14 +243,18 @@ function addReleasedApps() {
   main.insertAdjacentHTML(
     "beforeend",
     `<aside id="released" aria-labelledby="released-heading">
-      <h2 id="released-heading">${t("تطبيقات متاحة الآن", "Already released")}</h2>
+      <h2 id="released-heading">${t("التطبيقات وروابطها", "App links")}</h2>
       <div class="released-grid">${released
         .map((app) => {
           const name = loc(app.name);
+          const storeLabel = app.closed
+            ? t("اختبار مغلق · Google Play", "Closed test · Google Play")
+            : "Google Play";
           return `<section>
             ${appIcon(app.slug)}<b>${name}</b><small>${loc(app.copy)}</small>
+            ${app.closed ? `<small>${t("يتطلب حساب Google معتمدًا للاختبار.", "Requires an approved Google Play tester account.")}</small>` : ""}
             <div class="released-links">
-              ${app.store ? visit(app.store, "Google Play", name) : ""}
+              ${app.store ? visit(app.store, storeLabel, name) : ""}
               ${visit(app.website, t("الموقع", "Website"), name)}
             </div>
           </section>`;
@@ -372,7 +377,7 @@ function showHero() {
           "Pick one or more apps and share feedback before launch on Google Play.",
         )
   }</p>
-<div class="ctas reveal"><button class="cta" data-go="apps">${t("اختر تطبيقاتك", "Choose your apps")}${svg('<path d="M3 12H21M14 5L21 12 14 19"/>', 18)}</button><button class="ghost" data-go="released">${t("تطبيقات متاحة الآن", "Already released")}</button></div>
+<div class="ctas reveal"><button class="cta" data-go="apps">${t("اختر تطبيقاتك", "Choose your apps")}${svg('<path d="M3 12H21M14 5L21 12 14 19"/>', 18)}</button><button class="ghost" data-go="released">${t("التطبيقات وروابطها", "App links")}</button></div>
 <ul class="trust reveal"><li>${check}${t("مجاني", "Free")}</li><li>${check}${t("اختبار مغلق على Google Play", "Google Play closed test")}</li><li>${check}${t("انسحب متى شئت", "Leave anytime")}</li></ul>
 </div></section>`;
   const hero = heroBox.firstElementChild;
