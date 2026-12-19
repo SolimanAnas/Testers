@@ -3,6 +3,7 @@ mkdirSync("dist", { recursive: true });
 for (const f of [
   "index.html",
   "style.css",
+  "social-preview.jpg",
   "app.js",
   "server.mjs",
   "migration.sql",
