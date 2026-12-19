@@ -42,6 +42,14 @@ try {
   await page.click("[value=neon-rail]");
   for (const lang of ["ar", "en"]) {
     if (lang === "en") await page.click("#switch");
+    assert.equal(await page.locator(".app-icon").count(), 5);
+    await page
+      .locator(".app-icon")
+      .evaluateAll((images) =>
+        Promise.all(
+          images.map((img) => /** @type {HTMLImageElement} */ (img).decode()),
+        ),
+      );
     assert.equal(await page.locator(".tile input:checked").count(), 2);
     assert(page.url().includes("youtube"));
     for (const width of [320, 360, 390, 430, 768, 1440]) {

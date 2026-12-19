@@ -295,6 +295,11 @@ export const server = createServer(async (req, res) => {
         "/app.js": "text/javascript",
         "/style.css": "text/css",
         "/sky.svg": "image/svg+xml",
+        "/icons/diwan.png": "image/png",
+        "/icons/neon-rail.png": "image/png",
+        "/icons/number-clash.svg": "image/svg+xml",
+        "/icons/smartcare.png": "image/png",
+        "/icons/zad-al-muslim.png": "image/png",
       };
       if (
         !Object.hasOwn(file, path) &&

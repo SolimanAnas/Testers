@@ -10,7 +10,7 @@ Try tester@example.com, select Diwan and Neon Rail and give consent. Open the si
 
 Campaign pages are /diwan, /neon-rail and /number-clash. Enrollment modes are illustrative. Zad-Al-Muslim and SmartCare are released apps displayed separately without signup or external links.
 
-The catalog in server.mjs contains synthetic artwork references and example destinations. Edit the localized copy, app.js marks and mode (group, approval, list, upcoming, closed). Missing group destinations fall back to waitlisting. The client displays simulated URLs only. Campaign sources are direct, youtube and instagram. Campaigns are none, duel and launch. Metrics count picker visits per displayed app, requests including resends, newly verified selections and simulated clicks separately. They cannot measure installs, membership or opt-ins.
+The catalog in server.mjs contains example destinations. Edit the localized copy, icons and mode (group, approval, list, upcoming, closed). Missing group destinations fall back to waitlisting. The client displays simulated URLs only. Campaign sources are direct, youtube and instagram. Campaigns are none, duel and launch. Metrics count picker visits per displayed app, requests including resends, newly verified selections and simulated clicks separately. They cannot measure installs, membership or opt-ins.
 
 ## Verification record
 
@@ -28,8 +28,16 @@ Pending requests expire after 15 minutes, rate counters after an hour and tester
 
 ## Before any live pilot
 
-1. Obtain permission, real app artwork, verified destinations and a privacy contact. Review consent text, retention and eligibility. Replace the local challenge with server-side Turnstile verification including host and action checks. The demo timestamp proof and honeypot can be automated. Use durable shared rate limits, HTTPS, strict origin checks and redact bodies, tokens and addresses from diagnostics.
+1. Obtain permission, verified destinations and a privacy contact. Review consent text, retention and eligibility. Replace the local challenge with server-side Turnstile verification including host and action checks. The demo timestamp proof and honeypot can be automated. Use durable shared rate limits, HTTPS, strict origin checks and redact bodies, tokens and addresses from diagnostics.
 2. Implement a real sender. Verify the sending domain with SPF and DKIM, store its API key server-side, generate localized messages from the requested language and use a fixed trusted origin. Remove the browser mail link and return neutral replies. Verify deliverability, replay handling and deletion with controlled accounts.
 3. Create a bot with BotFather. Start a private conversation from the owner account. Verify the private chat ID from a test update. Store the token and single destination as server secrets. Replace mock acknowledgement with plain-text sendMessage, check Telegram success before removal, honor retry_after and surface permanent errors. Add job claims for multiple workers and recheck suppression before delivery. Never accept a chat ID from browsers. Keep outbound delivery disabled in previews.
 4. Create a dedicated Google Group. Restrict member visibility and posting to managers. Choose self-join or approval and match the mode. Associate its address with the correct Play Console closed track under Testers. Publish the authorized test release and verify group, opt-in, store and feedback links with a separate eligible account. Replace simulated clicks only after validating actual destinations. For lists, add verified addresses manually and send access links only after access is confirmed. Check participation in Play Console. Leaving the portal does not leave Play or the group.
 5. Roll back by stopping intake and the worker, disabling provider access and restoring the previous release with its compatible database. Reconcile erasures and delivered events before restarting. For local reset stop the process and choose a new DB path.
+
+## Original app icons
+
+- [diwan.png](https://github.com/SolimanAnas/Diwan/blob/0f7910e8f78bd4977df3c170ba0598e3c18de998/apps/web/public/brand/icon-192.png) from Diwan
+- [number-clash.svg](https://github.com/SolimanAnas/Math/blob/50a9441796fd6beb97c945172d0f139bafee784f/icons/icon.svg) from Math
+- [neon-rail.png](https://github.com/SolimanAnas/Neon/blob/d83531dfa51202127037434b9d80e771045ed881/icons/icon-192.png) from Neon
+- [zad-al-muslim.png](https://github.com/SolimanAnas/Tasbee7/blob/3d1ef37f7811730fb668416f6c8f8dff75db06e0/icons/icon-192.png) from Tasbee7
+- [smartcare.png](https://github.com/SolimanAnas/SmartCare/blob/dda95a12aa0b015d5b65143d0338b0518b180747/icons/icon-192x192.png) from SmartCare

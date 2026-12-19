@@ -37,11 +37,8 @@ const globe = svg(
 const envelope = svg(
   '<rect x="2" y="4" width="20" height="16" rx="4"/><path d="m3 6 9 7 9-7"/>',
 );
-const marks = [
-  '<path fill="currentColor" stroke="none" d="M3 22 8 12Q8 3 22 2L19 8 14 10 18 10Q15 16 8 16ZM8 14 18 5 9 11Z"/>',
-  '<path stroke-width="3" d="M4 18 9 6 15 18 20 6"/>',
-  '<path stroke-width="2.4" d="M3 7h8M7 3v8M14 17h8M18 13v8M4 20 20 4"/>',
-];
+const appIcon = (slug) =>
+  `<img class="app-icon" alt="" src="/icons/${slug}.${slug === "number-clash" ? "svg" : "png"}">`;
 const button = (id, text) =>
   `<button class="primary" id="${id}">${text}</button>`;
 const title = (head, sub) => `<section><h1>${head}</h1><p>${sub}</p></section>`;
@@ -167,7 +164,7 @@ function render() {
             "We keep email and consent for 180 days after confirmation. Requests expire in 15 minutes.",
           ),
         )) +
-    `<article><form novalidate>${signup ? `<fieldset><legend>${t("اختر التطبيقات", "Choose your apps")}</legend><div class="tiles">${apps.map((a, i) => `<label class="tile"><input type="checkbox" value="${a.slug}" ${selected.includes(a.slug) ? "checked" : ""} ${a.mode === "closed" ? "disabled" : ""}><i class="${a.slug}">${svg(marks[i], 32)}</i><b>${loc(a.name)}</b><small>${a.mode === "closed" ? t("مغلق", "Closed") : loc(a.copy)}</small></label>`).join("")}</div></fieldset>` : `<p>${t("الانسحاب أو الحذف يزيل كل التسجيلات والدعوات ويوقف الإشعارات المعلقة. قد تبقى نسخ لدى المنظّم. غادر الاختبار عبر Google Play والمجموعة عبر مجموعات Google.", "Both options erase all registrations and invitations and cancel pending alerts. Organizer copies may persist. Choose Leave on the Play test page and Leave group in Google Groups.")}</p><select aria-label="${t("الطلب", "Request")}" id="action"><option value="withdraw">${t("انسحاب شامل", "Withdraw from all")}</option><option value="delete">${t("حذف البيانات", "Delete data")}</option></select>`}
+    `<article><form novalidate>${signup ? `<fieldset><legend>${t("اختر التطبيقات", "Choose your apps")}</legend><div class="tiles">${apps.map((a) => `<label class="tile"><input type="checkbox" value="${a.slug}" ${selected.includes(a.slug) ? "checked" : ""} ${a.mode === "closed" ? "disabled" : ""}>${appIcon(a.slug)}<b>${loc(a.name)}</b><small>${a.mode === "closed" ? t("مغلق", "Closed") : loc(a.copy)}</small></label>`).join("")}</div></fieldset>` : `<p>${t("الانسحاب أو الحذف يزيل كل التسجيلات والدعوات ويوقف الإشعارات المعلقة. قد تبقى نسخ لدى المنظّم. غادر الاختبار عبر Google Play والمجموعة عبر مجموعات Google.", "Both options erase all registrations and invitations and cancel pending alerts. Organizer copies may persist. Choose Leave on the Play test page and Leave group in Google Groups.")}</p><select aria-label="${t("الطلب", "Request")}" id="action"><option value="withdraw">${t("انسحاب شامل", "Withdraw from all")}</option><option value="delete">${t("حذف البيانات", "Delete data")}</option></select>`}
 <label for="email">${t("البريد الإلكتروني الذي تستخدمه في Google Play", "Your Google Play email")}</label><div class="email">${envelope}<input id="email" type="email" dir="ltr" autocomplete="email" placeholder="you@example.com" required></div><input hidden name="website">
 ${signup ? `<label><input type="checkbox" id="consent" required>${t("أوافق على إرسال بريدي إلى منظّم الاختبار عبر بوت تيليجرام خاص لتلقّي دعوات اختبار التطبيقات التي اخترتها وتحديثاتها.", "Share my email with the organizer via a private Telegram bot for selected test invitations and updates.")}</label><label><input type="checkbox" id="future">${t("أرسل لي دعوات لتجربة تطبيقات مستقبلية (اختياري)", "Invite me to future apps (optional)")}</label>` : ""}
 ${error}${button("send", t("أرسل رابط التأكيد", "Send verification link") + svg('<path d="M3 12H21M14 5L21 12 14 19"/>'))}</form></article>`;
@@ -188,7 +185,7 @@ ${error}${button("send", t("أرسل رابط التأكيد", "Send verificatio
   if (signup)
     main.insertAdjacentHTML(
       "beforeend",
-      `<aside><h2>${t("تطبيقات متاحة الآن", "Already released")}</h2><div><section><b>${t("زاد المسلم", "Zad-Al-Muslim")}</b><small>${t("القرآن وأدوات يومية", "Quran and daily tools")}</small></section><section><b>SmartCare</b><small>${t("التعلّم السريري", "Clinical learning")}</small></section></div></aside>`,
+      `<aside><h2>${t("تطبيقات متاحة الآن", "Already released")}</h2><div><section>${appIcon("zad-al-muslim")}<b>${t("زاد المسلم", "Zad-Al-Muslim")}</b><small>${t("القرآن وأدوات يومية", "Quran and daily tools")}</small></section><section>${appIcon("smartcare")}<b>SmartCare</b><small>${t("التعلّم السريري", "Clinical learning")}</small></section></div></aside>`,
     );
   $("form").onsubmit = submit;
 }

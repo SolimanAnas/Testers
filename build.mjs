@@ -1,4 +1,4 @@
-import { mkdirSync, copyFileSync } from "node:fs";
+import { cpSync, mkdirSync, copyFileSync } from "node:fs";
 mkdirSync("dist", { recursive: true });
 for (const f of [
   "index.html",
@@ -9,3 +9,5 @@ for (const f of [
   "migration.sql",
 ])
   copyFileSync(f, "dist/" + f);
+
+cpSync("icons", "dist/icons", { recursive: true });

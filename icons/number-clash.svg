@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#ffd23f"/>
+  <path d="M56 56h400v200H56z" fill="#ff5b4f"/>
+  <path d="M56 256h400v200H56z" fill="#2d8cff"/>
+  <rect x="56" y="240" width="400" height="32" fill="#ffd23f"/>
+  <text x="256" y="190" font-family="Arial, sans-serif" font-size="150" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(180 256 145)">+</text>
+  <text x="256" y="420" font-family="Arial, sans-serif" font-size="150" font-weight="700" fill="#fff" text-anchor="middle">×</text>
+  <path d="M256 196l15 46h48l-39 28 15 46-39-28-39 28 15-46-39-28h48z" fill="#1f2430"/>
+</svg>
