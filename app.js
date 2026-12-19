@@ -168,6 +168,7 @@ ${error}${button("send", t("أرسل رابط التأكيد", "Send verificatio
             main.querySelectorAll(".tile input:checked"),
             (el) => el.value,
           );
+          syncFloaters();
           $("#consent").checked = false;
         }),
     );
@@ -178,6 +179,7 @@ ${error}${button("send", t("أرسل رابط التأكيد", "Send verificatio
       `<aside id="released"><h2>${t("تطبيقات متاحة الآن", "Already released")}</h2><div><section>${appIcon("zad-al-muslim")}<b>${t("زاد المسلم", "Zad-Al-Muslim")}</b><small>${t("القرآن وأدوات يومية", "Quran and daily tools")}</small></section><section>${appIcon("smartcare")}<b>SmartCare</b><small>${t("التعلّم السريري", "Clinical learning")}</small></section></div></aside>`,
     );
   $("form").onsubmit = submit;
+  if (signup) syncFloaters();
 }
 const draft = { address: "", consent: false, future: false, trap: "" };
 function save() {
@@ -242,20 +244,21 @@ function stopHero() {
   heroCleanup = [];
   heroBox.replaceChildren();
 }
-const floatIcons = [
-  "diwan",
-  "neon-rail",
-  "number-clash",
-  "zad-al-muslim",
-  "smartcare",
-];
 // Two families of flowing curves drawn behind the headline.
 const curves = (flip) =>
-  Array.from({ length: 9 }, (_, i) => {
-    const y = 40 + i * 26,
+  Array.from({ length: 7 }, (_, i) => {
+    const y = 50 + i * 32,
       k = flip ? -1 : 1;
-    return `<path pathLength="1" stroke-dasharray="0.34 0.66" stroke-width="${(0.7 + i * 0.12).toFixed(2)}" d="M-80 ${y + 120 * k}C220 ${y - 140 * k} 520 ${y + 200 * k} 800 ${y - 20 * k}S1240 ${y - 160 * k} 1520 ${y + 60 * k}"/>`;
+    return `<path pathLength="1" stroke-dasharray="0.34 0.66" stroke-width="${(0.8 + i * 0.15).toFixed(2)}" d="M-80 ${y + 120 * k}C220 ${y - 140 * k} 520 ${y + 200 * k} 800 ${y - 20 * k}S1240 ${y - 160 * k} 1520 ${y + 60 * k}"/>`;
   }).join("");
+// Floating app cards mirror the app tiles: same apps, order, icons, names and selection.
+function syncFloaters() {
+  heroBox
+    .querySelectorAll(".floater")
+    .forEach((f) =>
+      f.setAttribute("aria-pressed", String(selected.includes(f.dataset.app))),
+    );
+}
 function showHero() {
   const live = apps.filter((a) => a.mode !== "closed"),
     names = (featured ? [featured] : live).map((a) => loc(a.name)),
@@ -275,13 +278,13 @@ function showHero() {
         t(" قبل الجميع", " before everyone");
   heroBox.innerHTML = `<section class="hero">
 <svg class="hero-paths" aria-hidden="true" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="hp1" x2="1"><stop stop-color="#818cf8"/><stop offset=".5" stop-color="#c084fc"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="hp2" x2="1"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#f0abfc"/></linearGradient></defs><g stroke="url(#hp1)" fill="none">${curves(false)}</g><g stroke="url(#hp2)" fill="none">${curves(true)}</g></svg>
-<div class="floaters" aria-hidden="true">${floatIcons
+<div class="hero-inner">
+<div class="floaters">${apps
     .map(
-      (slug) =>
-        `<span class="floater${featured?.slug === slug ? " featured" : ""}"><span class="float-card"><img class="float-icon" alt="" src="/icons/${slug}.${slug === "number-clash" ? "svg" : "png"}"></span></span>`,
+      (a) =>
+        `<button type="button" class="floater" data-app="${a.slug}" aria-pressed="false" ${a.mode === "closed" ? "disabled" : ""}><span class="float-bob"><span class="float-card"><img class="float-icon" alt="" src="/icons/${a.slug}.${a.slug === "number-clash" ? "svg" : "png"}"><span class="float-name">${loc(a.name)}</span></span></span></button>`,
     )
     .join("")}</div>
-<div class="hero-inner">
 <button class="pill reveal" data-go="apps"><span class="chip">${t("تجريبي", "Beta")}</span>${t("نبحث عن مختبرين الآن", "Now recruiting testers")}${svg('<path d="M9 6l6 6-6 6"/>', 14)}</button>
 <h1><span class="sr">${sentence}</span><span aria-hidden="true">${words(t("جرّب", "Try"))} <span class="rotator reveal">${names.map((n, i) => `<span class="rot${i ? "" : " on"}">${n}</span>`).join("")}</span> ${words(featured ? t("قبل إطلاقه", "before launch") : t("قبل الجميع", "before everyone"))}</span></h1>
 <p class="lead reveal">${
@@ -309,81 +312,82 @@ function showHero() {
           });
       }),
   );
+  hero
+    .querySelectorAll(".floater")
+    .forEach(
+      (f) =>
+        (f.onclick = () => $(`.tile input[value="${f.dataset.app}"]`)?.click()),
+    );
   if (!reduceMotion.matches) animateHero(hero, names.length);
 }
 function animateHero(hero, count) {
   hero.classList.add("animate");
   const ease = [0.22, 1, 0.36, 1],
     loops = [],
-    cards = hero.querySelectorAll(".float-card"),
-    tilt = [-10, 9, -6, 8, -12];
+    tilt = [-5, 0, 5];
+  // Opacity and transform only: blur filters flicker on Android GPUs.
   animate(
     hero.querySelectorAll(".reveal"),
-    { opacity: [0, 1], y: [18, 0], filter: ["blur(10px)", "blur(0px)"] },
-    { duration: 0.8, ease, delay: stagger(0.07, { startDelay: 0.1 }) },
+    { opacity: [0, 1], y: [16, 0] },
+    { duration: 0.7, ease, delay: stagger(0.07, { startDelay: 0.25 }) },
   );
-  cards.forEach((card, i) => {
+  hero.querySelectorAll(".floater").forEach((f, i) => {
     animate(
-      card,
-      { opacity: [0, 1], scale: [0.4, 1], rotate: [tilt[i] - 25, tilt[i]] },
+      f.querySelector(".float-card"),
       {
-        type: "spring",
-        stiffness: 170,
-        damping: 13,
-        delay: 0.3 + i * 0.09,
+        opacity: [0, 1],
+        scale: [0.6, 1],
+        rotate: [tilt[i % 3] - 12, tilt[i % 3]],
       },
+      { type: "spring", stiffness: 180, damping: 16, delay: 0.1 + i * 0.08 },
     );
     loops.push(
       animate(
-        card.firstElementChild,
-        { y: [0, -12, 0] },
+        f.firstElementChild,
+        { y: [0, -8, 0] },
         {
-          duration: 4.6 + i * 0.7,
+          duration: 4.2 + i * 0.6,
           repeat: Infinity,
           ease: "easeInOut",
-          delay: i * 0.25,
+          delay: 0.8 + i * 0.3,
         },
       ),
     );
   });
-  hero
-    .querySelectorAll(".hero-paths path")
-    .forEach((path, i) =>
-      loops.push(
-        animate(
-          path,
-          { strokeDashoffset: [1, -1], opacity: [0.15, 0.55, 0.15] },
-          { duration: 16 + (i % 5) * 3.5, repeat: Infinity, ease: "linear" },
+  // The flowing lines repaint every frame, so they only move on desktop.
+  if (finePointer.matches)
+    hero
+      .querySelectorAll(".hero-paths path")
+      .forEach((path, i) =>
+        loops.push(
+          animate(
+            path,
+            { strokeDashoffset: [1, -1] },
+            { duration: 16 + (i % 5) * 3.5, repeat: Infinity, ease: "linear" },
+          ),
         ),
-      ),
-    );
-  const rots = hero.querySelectorAll(".rot");
-  let current = 0;
-  const timer = setInterval(() => {
-    if (count < 2) return;
+      );
+  const rots = Array.from(hero.querySelectorAll(".rot"));
+  rots.forEach((r, i) => (r.style.opacity = i ? "0" : "1"));
+  let current = 0,
+    busy = false;
+  const timer = setInterval(async () => {
+    if (count < 2 || busy) return;
+    busy = true;
     const next = (current + 1) % count;
-    animate(
+    await animate(
       rots[current],
-      {
-        opacity: [1, 0],
-        y: ["0em", "-0.5em"],
-        filter: ["blur(0px)", "blur(6px)"],
-      },
-      { duration: 0.35, ease },
+      { opacity: [1, 0], y: ["0em", "-0.4em"] },
+      { duration: 0.3, ease },
     );
-    animate(
+    await animate(
       rots[next],
-      {
-        opacity: [0, 1],
-        y: ["0.55em", "0em"],
-        filter: ["blur(6px)", "blur(0px)"],
-      },
-      { type: "spring", stiffness: 220, damping: 20, delay: 0.12 },
+      { opacity: [0, 1], y: ["0.4em", "0em"] },
+      { duration: 0.45, ease },
     );
-    rots[current].classList.remove("on");
-    rots[next].classList.add("on");
     current = next;
-  }, 2600);
+    busy = false;
+  }, 2800);
   const pause = inView(hero, () => {
     loops.forEach((a) => a.play());
     return () => loops.forEach((a) => a.pause());
@@ -404,7 +408,7 @@ function animateHero(hero, count) {
       floaters.forEach((f, i) =>
         animate(
           f,
-          { x: (x - 0.5) * (14 + i * 7), y: (y - 0.5) * (10 + i * 5) },
+          { x: (x - 0.5) * (10 + i * 6), y: (y - 0.5) * (8 + i * 4) },
           { type: "spring", stiffness: 90, damping: 18 },
         ),
       );

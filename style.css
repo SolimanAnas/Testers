@@ -343,21 +343,14 @@ footer button {
 .rot {
   grid-area: 1 / 1;
   white-space: nowrap;
-  background: linear-gradient(100deg, #a78bfa, #67e8f9 45%, #f0abfc 90%) 0 0 /
-    200% 100%;
+  background: linear-gradient(100deg, #a78bfa, #67e8f9 55%, #f0abfc);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   opacity: 0;
-  animation: shimmer 6s linear infinite;
 }
 .rot.on {
   opacity: 1;
-}
-@keyframes shimmer {
-  to {
-    background-position: -200% 0;
-  }
 }
 .lead {
   font-size: clamp(16px, 1.6vw, 19px);
@@ -437,74 +430,74 @@ footer button {
   color: var(--cyan);
 }
 .floaters {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 22px;
 }
-.floater {
-  position: absolute;
+.floater,
+.floater:hover {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  border-radius: 18px;
+  display: block;
 }
-.floater:nth-child(1) {
-  inset-inline-start: 6%;
-  top: 20%;
+.floater:nth-child(odd) {
+  margin-top: 14px;
 }
-.floater:nth-child(2) {
-  inset-inline-end: 7%;
-  top: 16%;
-}
-.floater:nth-child(3) {
-  inset-inline-start: 12%;
-  top: 64%;
-}
-.floater:nth-child(4) {
-  inset-inline-end: 12%;
-  top: 62%;
-}
-.floater:nth-child(5) {
-  inset-inline-start: 50%;
-  margin-inline-start: -42px;
-  top: 0;
-  scale: 0.7;
-  opacity: 0.7;
+.float-bob {
+  display: block;
 }
 .float-card {
-  display: block;
-  padding: 10px;
-  border-radius: 24px;
-  background: linear-gradient(
-    150deg,
-    rgb(255 255 255 / 0.13),
-    rgb(255 255 255 / 0.03)
-  );
-  border: 1px solid rgb(255 255 255 / 0.14);
-  box-shadow: 0 20px 40px -18px rgb(0 0 0 / 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 116px;
+  padding: 14px 8px 10px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgb(17 20 44 / 0.78);
+  box-shadow: 0 18px 36px -18px rgb(0 0 0 / 0.9);
   transform: rotate(var(--r, 0deg));
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    box-shadow 0.2s;
 }
-.floater:nth-child(1) .float-card {
-  --r: -10deg;
+.floater:nth-child(3n + 1) .float-card {
+  --r: -5deg;
 }
-.floater:nth-child(2) .float-card {
-  --r: 9deg;
+.floater:nth-child(3n) .float-card {
+  --r: 5deg;
 }
-.floater:nth-child(3) .float-card {
-  --r: -6deg;
+.floater:hover .float-card,
+.floater[aria-pressed="true"] .float-card {
+  background: rgb(36 26 78 / 0.9);
+  border-color: var(--violet);
 }
-.floater:nth-child(4) .float-card {
-  --r: 8deg;
-}
-.floater:nth-child(5) .float-card {
-  --r: -12deg;
-}
-.floater.featured .float-card {
+.floater[aria-pressed="true"] .float-card {
   box-shadow:
-    0 0 0 2px var(--violet),
-    0 0 40px -4px rgb(139 92 246 / 0.8);
+    inset 0 0 0 1px var(--violet),
+    0 10px 30px -14px rgb(139 92 246 / 0.9);
+}
+.floater:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 .float-icon {
   display: block;
-  width: 64px;
-  height: 64px;
+  width: 54px;
+  height: 54px;
   border-radius: 23%;
+}
+.float-name {
+  font-size: 15px;
+  font-weight: bold;
+  line-height: 1.3;
 }
 .hero.animate .reveal,
 .hero.animate .float-card {
@@ -521,44 +514,31 @@ footer button {
 @media (max-width: 1100px) {
   .hero {
     min-height: 0;
-    padding: 4px 4% 36px;
+    padding: 8px 4% 36px;
     display: block;
-  }
-  .floaters {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    height: 78px;
-    margin-bottom: 4px;
-  }
-  .floater,
-  .floater:nth-child(n) {
-    position: relative;
-    inset: auto;
-    margin-inline: -5px;
-    scale: none;
-    opacity: 1;
-  }
-  .floater:nth-child(odd) {
-    top: 12px;
-  }
-  .floater:nth-child(3) {
-    top: 0;
-    z-index: 1;
-  }
-  .float-card {
-    padding: 6px;
-    border-radius: 17px;
-  }
-  .float-icon {
-    width: 46px;
-    height: 46px;
   }
   .hero h1 {
     margin: 14px 0 12px;
   }
   .lead {
     margin-bottom: 22px;
+  }
+}
+@media (max-width: 600px) {
+  .floaters {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .float-card {
+    width: 92px;
+    padding: 10px 4px 8px;
+  }
+  .float-icon {
+    width: 42px;
+    height: 42px;
+  }
+  .float-name {
+    font-size: 13px;
   }
 }
 @media (max-width: 800px) {
@@ -653,10 +633,8 @@ aside small {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rot {
-    animation: none;
-  }
   .tile,
+  .float-card,
   .cta::after {
     transition: none;
   }
