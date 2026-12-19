@@ -189,11 +189,6 @@ input[type="checkbox"] {
   border-radius: 23%;
   margin: 0 auto 6px;
 }
-aside .app-icon {
-  width: 44px;
-  height: 44px;
-}
-
 b {
   font-size: 18px;
 }
@@ -602,37 +597,110 @@ footer button {
     gap: 4px 12px;
   }
 }
-aside {
-  margin: 26px auto;
-  border-block: 1px solid var(--line);
-  padding: 14px 0;
+#released {
+  margin: 30px auto;
+  text-align: start;
 }
-aside h2 {
-  font-size: 15px;
+#released h2 {
   margin: 0 0 10px;
+  font-size: 16px;
   color: var(--soft);
 }
-aside div {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-aside section {
+.released-list {
+  padding: 2px 16px;
   margin: 0;
-  padding: 3px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(
+    115deg,
+    rgb(25 26 53 / 0.86),
+    rgb(12 16 34 / 0.95)
+  );
 }
-aside section + section {
-  border-inline-start: 1px solid var(--line);
+.released-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding-block: 10px;
 }
-aside small {
+.released-row + .released-row {
+  border-block-start: 1px solid var(--line);
+}
+.released-row .app-icon {
+  width: 40px;
+  height: 40px;
+  margin: 0;
+}
+.released-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+}
+.released-name b {
+  font-size: 15px;
+  line-height: 1.4;
+}
+.released-copy small {
   display: block;
+  font-size: 12px;
+  line-height: 1.45;
+  margin-top: 3px;
+}
+.released-status {
+  border-radius: 5px;
+  padding: 1px 6px;
+  background: rgb(196 181 253 / 0.12);
+  color: #ddd6fe;
+  font-size: 11px;
+}
+.released-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 12px;
+}
+.released-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 44px;
+  padding-inline: 4px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--soft);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.released-play {
+  color: #a5f3fc;
+}
+.released-link:hover,
+.released-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: #fff;
+}
+@media (max-width: 540px) {
+  .released-list {
+    padding-inline: 11px;
+  }
+  .released-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 10px;
+    padding: 11px 0 2px;
+  }
+  .released-links {
+    grid-column: 2;
+    gap: 0 8px;
+  }
 }
 @media (max-width: 430px) {
   .tile b {
     font-size: 15px;
     line-height: 1.4;
-  }
-  aside b {
-    font-size: 16px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

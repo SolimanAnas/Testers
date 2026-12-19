@@ -5,15 +5,6 @@ const $ = (s) => /** @type {any} */ (document.querySelector(s)),
   path = location.pathname;
 const assets = new URL(".", import.meta.url);
 const pagesPilot = assets.pathname === "/Testers/";
-if (!pagesPilot) {
-  const manifest = document.createElement("link");
-  manifest.rel = "manifest";
-  manifest.href = new URL("manifest.webmanifest", assets).href;
-  document.head.append(manifest);
-  const installer = document.createElement("script");
-  installer.src = new URL("pwa.js", assets).href;
-  document.head.append(installer);
-}
 const signupForm =
   "https://docs.google.com/forms/d/e/1FAIpQLSdmbYJryrzkF9qht0QmTEimTmsWgGbzD1g58VQl4cZaGR6lBQ/viewform?usp=header";
 const pilotApps = [
@@ -221,9 +212,58 @@ ${error}${button("send", t("أرسل رابط التأكيد", "Send verificatio
   if (signup) syncFloaters();
 }
 function addReleasedApps() {
+  const released = [
+    {
+      slug: "zad-al-muslim",
+      name: ["زاد المسلم", "Zad Al-Muslim"],
+      copy: ["القرآن وأدوات يومية", "Quran and daily tools"],
+      store:
+        "https://play.google.com/store/apps/details?id=io.github.solimananas.twa",
+      website: "https://solimananas.github.io/Tasbee7/",
+    },
+    {
+      slug: "diwan",
+      name: ["ديوان", "Diwan"],
+      copy: ["مكتبة الشعر العربي", "Arabic poetry library"],
+      store:
+        "https://play.google.com/store/apps/details?id=com.diwanlibrary.twa",
+      closed: true,
+      website: "https://diwanlibrary.com/",
+    },
+    {
+      slug: "smartcare",
+      name: ["سمارت كير", "SmartCare"],
+      copy: ["التعلّم السريري", "Clinical learning"],
+      store:
+        "https://play.google.com/store/apps/details?id=io.github.solimananas.smartcare",
+      website: "https://solimananas.github.io/SmartCare/",
+    },
+  ];
+  const external = svg('<path d="M8 16 16 8M8 8h8v8"/>', 15);
+  const visit = (url, label, name, kind, note = "") =>
+    `<a class="released-link ${kind}" href="${url}" aria-label="${name}: ${label}${note}">${label}${external}</a>`;
   main.insertAdjacentHTML(
     "beforeend",
-    `<aside id="released"><h2>${t("تطبيقات متاحة الآن", "Already released")}</h2><div><section>${appIcon("zad-al-muslim")}<b>${t("زاد المسلم", "Zad-Al-Muslim")}</b><small>${t("القرآن وأدوات يومية", "Quran and daily tools")}</small></section><section>${appIcon("smartcare")}<b>SmartCare</b><small>${t("التعلّم السريري", "Clinical learning")}</small></section></div></aside>`,
+    `<aside id="released" aria-labelledby="released-heading">
+      <h2 id="released-heading">${t("التطبيقات وروابطها", "App links")}</h2>
+      <ul class="released-list">${released
+        .map((app) => {
+          const name = loc(app.name);
+          const closed = t("اختبار مغلق", "Closed test");
+          return `<li class="released-row">
+            ${appIcon(app.slug)}
+            <div class="released-copy">
+              <div class="released-name"><b>${name}</b>${app.closed ? `<span class="released-status">${closed}</span>` : ""}</div>
+              <small>${app.closed ? t("يتطلب حساب Google معتمدًا للاختبار.", "Requires an approved tester account.") : loc(app.copy)}</small>
+            </div>
+            <div class="released-links">
+              ${app.store ? visit(app.store, "Google Play", name, "released-play", app.closed ? ` (${closed})` : "") : ""}
+              ${visit(app.website, t("الموقع", "Website"), name, "released-web")}
+            </div>
+          </li>`;
+        })
+        .join("")}</ul>
+    </aside>`,
   );
 }
 const draft = { address: "", consent: false, future: false, trap: "" };
@@ -340,7 +380,7 @@ function showHero() {
           "Pick one or more apps and share feedback before launch on Google Play.",
         )
   }</p>
-<div class="ctas reveal"><button class="cta" data-go="apps">${t("اختر تطبيقاتك", "Choose your apps")}${svg('<path d="M3 12H21M14 5L21 12 14 19"/>', 18)}</button><button class="ghost" data-go="released">${t("تطبيقات متاحة الآن", "Already released")}</button></div>
+<div class="ctas reveal"><button class="cta" data-go="apps">${t("اختر تطبيقاتك", "Choose your apps")}${svg('<path d="M3 12H21M14 5L21 12 14 19"/>', 18)}</button><button class="ghost" data-go="released">${t("التطبيقات وروابطها", "App links")}</button></div>
 <ul class="trust reveal"><li>${check}${t("مجاني", "Free")}</li><li>${check}${t("اختبار مغلق على Google Play", "Google Play closed test")}</li><li>${check}${t("انسحب متى شئت", "Leave anytime")}</li></ul>
 </div></section>`;
   const hero = heroBox.firstElementChild;

@@ -31,7 +31,8 @@ try {
       "Number Clash",
     ]);
     assert.deepEqual(await page.locator("aside b").allTextContents(), [
-      "Zad-Al-Muslim",
+      "Zad Al-Muslim",
+      "Diwan",
       "SmartCare",
     ]);
     assert(await page.isChecked("[value=" + slug + "]"));
@@ -42,7 +43,7 @@ try {
   await page.click("[value=neon-rail]");
   for (const lang of ["ar", "en"]) {
     if (lang === "en") await page.click("#switch");
-    assert.equal(await page.locator(".app-icon").count(), 5);
+    assert.equal(await page.locator(".app-icon").count(), 6);
     await page
       .locator(".app-icon")
       .evaluateAll((images) =>

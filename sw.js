@@ -1,9 +1,19 @@
 /* global self, caches, Request, Response */
-const prefix = "soliman-beta-hub-offline-";
-const cacheName = prefix + "v1";
-const offline = "/offline.html";
-const cacheable = new Set([offline, "/offline.css"]);
-const publicRoutes = new Set(["/", "/diwan", "/neon-rail", "/number-clash"]);
+const scope = new URL(self.registration.scope);
+const projectPage = scope.pathname === "/Testers/";
+const prefix = projectPage
+  ? "soliman-testers-pages-offline-"
+  : "soliman-beta-hub-offline-";
+const cacheName = prefix + "v2";
+const scoped = (name) => new URL(name, scope).pathname;
+const offline = scoped("offline.html");
+const cacheable = new Set([offline, scoped("offline.css")]);
+const publicRoutes = new Set(
+  (projectPage
+    ? ["", "index.html"]
+    : ["", "diwan", "neon-rail", "number-clash"]
+  ).map(scoped),
+);
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

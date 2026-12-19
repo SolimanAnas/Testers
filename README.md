@@ -58,4 +58,4 @@ Pending requests expire after 15 minutes, rate counters after an hour and tester
 
 ### Installable web app
 
-On a secure deployment, supported browsers can install Beta Hub from the browser menu. Signup, verification, and deletion require a connection. The service worker only saves the public offline notice and its stylesheet; it does not cache application pages, form submissions, email addresses, verification tokens, or server responses.
+On Android, open the [live Beta Hub](https://solimananas.github.io/Testers/) directly in Chrome, then use its menu to install. The public app launches under `/Testers/`; it links to the Google Form for signups and to the released apps separately. Signup requires a connection. The service worker only saves the public offline notice and its stylesheet; it does not cache application pages, form submissions, email addresses, verification tokens, or server responses.
