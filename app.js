@@ -1,3 +1,4 @@
+import { animate, stagger, inView } from "./vendor/motion.js";
 const $ = (s) => /** @type {any} */ (document.querySelector(s)),
   main = $("main"),
   q = new URLSearchParams(location.search),
@@ -44,6 +45,7 @@ const button = (id, text) =>
 const title = (head, sub) => `<section><h1>${head}</h1><p>${sub}</p></section>`;
 const error = '<div role="alert" tabindex="-1"></div>';
 function render() {
+  stopHero();
   const root = document.documentElement;
   root.lang = en ? "en" : "ar";
   root.dir = en ? "ltr" : "rtl";
@@ -141,22 +143,10 @@ function render() {
     return;
   }
   const signup = action === "signup";
+  if (signup) showHero();
   main.innerHTML =
     (signup
-      ? title(
-          featured
-            ? t(
-                "جرّب " + loc(featured.name) + " قبل إطلاقه على Google Play",
-                "Try " + loc(featured.name) + " before launch",
-              )
-            : t("جرّب تطبيقاتنا قبل الجميع", "Try our apps first"),
-          featured
-            ? loc(featured.task)
-            : t(
-                "اختر تطبيقًا أو أكثر وشاركنا رأيك قبل الإطلاق على Google Play.",
-                "Pick one or more apps and share feedback before launch on Google Play.",
-              ),
-        )
+      ? ""
       : title(
           t("إدارة بياناتك", "Manage your data"),
           t(
@@ -164,7 +154,7 @@ function render() {
             "We keep email and consent for 180 days after confirmation. Requests expire in 15 minutes.",
           ),
         )) +
-    `<article><form novalidate>${signup ? `<fieldset><legend>${t("اختر التطبيقات", "Choose your apps")}</legend><div class="tiles">${apps.map((a) => `<label class="tile"><input type="checkbox" value="${a.slug}" ${selected.includes(a.slug) ? "checked" : ""} ${a.mode === "closed" ? "disabled" : ""}>${appIcon(a.slug)}<b>${loc(a.name)}</b><small>${a.mode === "closed" ? t("مغلق", "Closed") : loc(a.copy)}</small></label>`).join("")}</div></fieldset>` : `<p>${t("الانسحاب أو الحذف يزيل كل التسجيلات والدعوات ويوقف الإشعارات المعلقة. قد تبقى نسخ لدى المنظّم. غادر الاختبار عبر Google Play والمجموعة عبر مجموعات Google.", "Both options erase all registrations and invitations and cancel pending alerts. Organizer copies may persist. Choose Leave on the Play test page and Leave group in Google Groups.")}</p><select aria-label="${t("الطلب", "Request")}" id="action"><option value="withdraw">${t("انسحاب شامل", "Withdraw from all")}</option><option value="delete">${t("حذف البيانات", "Delete data")}</option></select>`}
+    `<article id="apps"><form novalidate>${signup ? `<fieldset><legend>${t("اختر التطبيقات", "Choose your apps")}</legend><div class="tiles">${apps.map((a) => `<label class="tile"><input type="checkbox" value="${a.slug}" ${selected.includes(a.slug) ? "checked" : ""} ${a.mode === "closed" ? "disabled" : ""}>${appIcon(a.slug)}<b>${loc(a.name)}</b><small>${a.mode === "closed" ? t("مغلق", "Closed") : loc(a.copy)}</small></label>`).join("")}</div></fieldset>` : `<p>${t("الانسحاب أو الحذف يزيل كل التسجيلات والدعوات ويوقف الإشعارات المعلقة. قد تبقى نسخ لدى المنظّم. غادر الاختبار عبر Google Play والمجموعة عبر مجموعات Google.", "Both options erase all registrations and invitations and cancel pending alerts. Organizer copies may persist. Choose Leave on the Play test page and Leave group in Google Groups.")}</p><select aria-label="${t("الطلب", "Request")}" id="action"><option value="withdraw">${t("انسحاب شامل", "Withdraw from all")}</option><option value="delete">${t("حذف البيانات", "Delete data")}</option></select>`}
 <label for="email">${t("البريد الإلكتروني الذي تستخدمه في Google Play", "Your Google Play email")}</label><div class="email">${envelope}<input id="email" type="email" dir="ltr" autocomplete="email" placeholder="you@example.com" required></div><input hidden name="website">
 ${signup ? `<label><input type="checkbox" id="consent" required>${t("أوافق على إرسال بريدي إلى منظّم الاختبار عبر بوت تيليجرام خاص لتلقّي دعوات اختبار التطبيقات التي اخترتها وتحديثاتها.", "Share my email with the organizer via a private Telegram bot for selected test invitations and updates.")}</label><label><input type="checkbox" id="future">${t("أرسل لي دعوات لتجربة تطبيقات مستقبلية (اختياري)", "Invite me to future apps (optional)")}</label>` : ""}
 ${error}${button("send", t("أرسل رابط التأكيد", "Send verification link") + svg('<path d="M3 12H21M14 5L21 12 14 19"/>'))}</form></article>`;
@@ -185,7 +175,7 @@ ${error}${button("send", t("أرسل رابط التأكيد", "Send verificatio
   if (signup)
     main.insertAdjacentHTML(
       "beforeend",
-      `<aside><h2>${t("تطبيقات متاحة الآن", "Already released")}</h2><div><section>${appIcon("zad-al-muslim")}<b>${t("زاد المسلم", "Zad-Al-Muslim")}</b><small>${t("القرآن وأدوات يومية", "Quran and daily tools")}</small></section><section>${appIcon("smartcare")}<b>SmartCare</b><small>${t("التعلّم السريري", "Clinical learning")}</small></section></div></aside>`,
+      `<aside id="released"><h2>${t("تطبيقات متاحة الآن", "Already released")}</h2><div><section>${appIcon("zad-al-muslim")}<b>${t("زاد المسلم", "Zad-Al-Muslim")}</b><small>${t("القرآن وأدوات يومية", "Quran and daily tools")}</small></section><section>${appIcon("smartcare")}<b>SmartCare</b><small>${t("التعلّم السريري", "Clinical learning")}</small></section></div></aside>`,
     );
   $("form").onsubmit = submit;
 }
@@ -242,5 +232,184 @@ function instructions(a) {
     feedback: t("شارك رأيك", "Feedback"),
   };
   return `<article><h2>${loc(a.name)}</h2><p>${{ group: t("انضم للمجموعة ثم عد هنا وانضم للاختبار وثبّت التطبيق.", "Join the group, return here, opt in and install."), approval: t("اطلب العضوية وانتظر الموافقة قبل الانضمام والتثبيت.", "Request membership and wait for approval before opting in and installing."), list: t("سيضيف المنظّم بريدك يدويًا في Play Console ويرسل الرابط بعد تأكيد الوصول.", "The organizer will add your email in Play Console and send a link once access is confirmed."), closed: t("مغلق", "Closed"), upcoming: t("أنت على قائمة الانتظار. سنراسلك عند فتح الاختبار.", "Waitlisted. Expect an invitation when testing opens.") }[a.mode]}</p><p>${loc(a.task)}</p>${a.actions.map((k) => `<button data-app="${a.slug}" data-kind="${k}">${labels[k]}</button>`).join(" ")}</article>`;
+}
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+const heroBox = $("#hero");
+let heroCleanup = [];
+function stopHero() {
+  heroCleanup.forEach((stop) => stop());
+  heroCleanup = [];
+  heroBox.replaceChildren();
+}
+const floatIcons = [
+  "diwan",
+  "neon-rail",
+  "number-clash",
+  "zad-al-muslim",
+  "smartcare",
+];
+// Two families of flowing curves drawn behind the headline.
+const curves = (flip) =>
+  Array.from({ length: 9 }, (_, i) => {
+    const y = 40 + i * 26,
+      k = flip ? -1 : 1;
+    return `<path pathLength="1" stroke-dasharray="0.34 0.66" stroke-width="${(0.7 + i * 0.12).toFixed(2)}" d="M-80 ${y + 120 * k}C220 ${y - 140 * k} 520 ${y + 200 * k} 800 ${y - 20 * k}S1240 ${y - 160 * k} 1520 ${y + 60 * k}"/>`;
+  }).join("");
+function showHero() {
+  const live = apps.filter((a) => a.mode !== "closed"),
+    names = (featured ? [featured] : live).map((a) => loc(a.name)),
+    words = (text) =>
+      text
+        .split(" ")
+        .map((w) => `<span class="w reveal">${w}</span>`)
+        .join(" "),
+    check = svg('<path d="M5 12.5 10 17 19 7"/>', 15),
+    sentence = featured
+      ? t(
+          "جرّب " + names[0] + " قبل إطلاقه على Google Play",
+          "Try " + names[0] + " before launch",
+        )
+      : t("جرّب ", "Try ") +
+        new Intl.ListFormat(en ? "en" : "ar").format(names) +
+        t(" قبل الجميع", " before everyone");
+  heroBox.innerHTML = `<section class="hero">
+<svg class="hero-paths" aria-hidden="true" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="hp1" x2="1"><stop stop-color="#818cf8"/><stop offset=".5" stop-color="#c084fc"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="hp2" x2="1"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#f0abfc"/></linearGradient></defs><g stroke="url(#hp1)" fill="none">${curves(false)}</g><g stroke="url(#hp2)" fill="none">${curves(true)}</g></svg>
+<div class="floaters" aria-hidden="true">${floatIcons
+    .map(
+      (slug) =>
+        `<span class="floater${featured?.slug === slug ? " featured" : ""}"><span class="float-card"><img class="float-icon" alt="" src="/icons/${slug}.${slug === "number-clash" ? "svg" : "png"}"></span></span>`,
+    )
+    .join("")}</div>
+<div class="hero-inner">
+<button class="pill reveal" data-go="apps"><span class="chip">${t("تجريبي", "Beta")}</span>${t("نبحث عن مختبرين الآن", "Now recruiting testers")}${svg('<path d="M9 6l6 6-6 6"/>', 14)}</button>
+<h1><span class="sr">${sentence}</span><span aria-hidden="true">${words(t("جرّب", "Try"))} <span class="rotator reveal">${names.map((n, i) => `<span class="rot${i ? "" : " on"}">${n}</span>`).join("")}</span> ${words(featured ? t("قبل إطلاقه", "before launch") : t("قبل الجميع", "before everyone"))}</span></h1>
+<p class="lead reveal">${
+    featured
+      ? loc(featured.task)
+      : t(
+          "اختر تطبيقًا أو أكثر وشاركنا رأيك قبل الإطلاق على Google Play.",
+          "Pick one or more apps and share feedback before launch on Google Play.",
+        )
+  }</p>
+<div class="ctas reveal"><button class="cta" data-go="apps">${t("اختر تطبيقاتك", "Choose your apps")}${svg('<path d="M3 12H21M14 5L21 12 14 19"/>', 18)}</button><button class="ghost" data-go="released">${t("تطبيقات متاحة الآن", "Already released")}</button></div>
+<ul class="trust reveal"><li>${check}${t("مجاني", "Free")}</li><li>${check}${t("اختبار مغلق على Google Play", "Google Play closed test")}</li><li>${check}${t("انسحب متى شئت", "Leave anytime")}</li></ul>
+</div></section>`;
+  const hero = heroBox.firstElementChild;
+  hero.querySelectorAll("[data-go]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        const target = $("#" + b.dataset.go);
+        target.scrollIntoView({
+          behavior: reduceMotion.matches ? "auto" : "smooth",
+        });
+        if (b.dataset.go === "apps")
+          target.querySelector("input:not(:disabled)")?.focus({
+            preventScroll: true,
+          });
+      }),
+  );
+  if (!reduceMotion.matches) animateHero(hero, names.length);
+}
+function animateHero(hero, count) {
+  hero.classList.add("animate");
+  const ease = [0.22, 1, 0.36, 1],
+    loops = [],
+    cards = hero.querySelectorAll(".float-card"),
+    tilt = [-10, 9, -6, 8, -12];
+  animate(
+    hero.querySelectorAll(".reveal"),
+    { opacity: [0, 1], y: [18, 0], filter: ["blur(10px)", "blur(0px)"] },
+    { duration: 0.8, ease, delay: stagger(0.07, { startDelay: 0.1 }) },
+  );
+  cards.forEach((card, i) => {
+    animate(
+      card,
+      { opacity: [0, 1], scale: [0.4, 1], rotate: [tilt[i] - 25, tilt[i]] },
+      {
+        type: "spring",
+        stiffness: 170,
+        damping: 13,
+        delay: 0.3 + i * 0.09,
+      },
+    );
+    loops.push(
+      animate(
+        card.firstElementChild,
+        { y: [0, -12, 0] },
+        {
+          duration: 4.6 + i * 0.7,
+          repeat: Infinity,
+          ease: "easeInOut",
+          delay: i * 0.25,
+        },
+      ),
+    );
+  });
+  hero
+    .querySelectorAll(".hero-paths path")
+    .forEach((path, i) =>
+      loops.push(
+        animate(
+          path,
+          { strokeDashoffset: [1, -1], opacity: [0.15, 0.55, 0.15] },
+          { duration: 16 + (i % 5) * 3.5, repeat: Infinity, ease: "linear" },
+        ),
+      ),
+    );
+  const rots = hero.querySelectorAll(".rot");
+  let current = 0;
+  const timer = setInterval(() => {
+    if (count < 2) return;
+    const next = (current + 1) % count;
+    animate(
+      rots[current],
+      {
+        opacity: [1, 0],
+        y: ["0em", "-0.5em"],
+        filter: ["blur(0px)", "blur(6px)"],
+      },
+      { duration: 0.35, ease },
+    );
+    animate(
+      rots[next],
+      {
+        opacity: [0, 1],
+        y: ["0.55em", "0em"],
+        filter: ["blur(6px)", "blur(0px)"],
+      },
+      { type: "spring", stiffness: 220, damping: 20, delay: 0.12 },
+    );
+    rots[current].classList.remove("on");
+    rots[next].classList.add("on");
+    current = next;
+  }, 2600);
+  const pause = inView(hero, () => {
+    loops.forEach((a) => a.play());
+    return () => loops.forEach((a) => a.pause());
+  });
+  heroCleanup.push(() => {
+    window.clearInterval(timer);
+    pause();
+    loops.forEach((a) => a.stop());
+  });
+  if (!finePointer.matches) return;
+  const floaters = hero.querySelectorAll(".floater"),
+    move = (e) => {
+      const r = hero.getBoundingClientRect(),
+        x = (e.clientX - r.left) / r.width,
+        y = (e.clientY - r.top) / r.height;
+      hero.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+      hero.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+      floaters.forEach((f, i) =>
+        animate(
+          f,
+          { x: (x - 0.5) * (14 + i * 7), y: (y - 0.5) * (10 + i * 5) },
+          { type: "spring", stiffness: 90, damping: 18 },
+        ),
+      );
+    };
+  hero.addEventListener("pointermove", move);
+  heroCleanup.push(() => hero.removeEventListener("pointermove", move));
 }
 render();

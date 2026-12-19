@@ -8,6 +8,8 @@ From this folder with Node 24.22 or later, run `npm start`. No runtime packages 
 
 Try tester@example.com, select Diwan and Neon Rail and give consent. Open the simulated email and confirm explicitly. The mock link uses a fragment, expires in 15 minutes and can be used once. Choose Number Clash for the manual list flow. Use /privacy to erase a signup. Withdrawal removes every selection and future invitation consent. To opt back into selected apps, sign up again.
 
+The landing hero is animated with Motion, the framework-agnostic build of Framer Motion, vendored in vendor/motion.js (see vendor/README.md). It pauses while off screen and stays still when the device asks for reduced motion.
+
 Campaign pages are /diwan, /neon-rail and /number-clash. Enrollment modes are illustrative. Zad-Al-Muslim and SmartCare are released apps displayed separately without signup or external links.
 
 The catalog in server.mjs contains example destinations. Edit the localized copy, icons and mode (group, approval, list, upcoming, closed). Missing group destinations fall back to waitlisting. The client displays simulated URLs only. Campaign sources are direct, youtube and instagram. Campaigns are none, duel and launch. Metrics count picker visits per displayed app, requests including resends, newly verified selections and simulated clicks separately. They cannot measure installs, membership or opt-ins.
