@@ -5,15 +5,6 @@ const $ = (s) => /** @type {any} */ (document.querySelector(s)),
   path = location.pathname;
 const assets = new URL(".", import.meta.url);
 const pagesPilot = assets.pathname === "/Testers/";
-if (!pagesPilot) {
-  const manifest = document.createElement("link");
-  manifest.rel = "manifest";
-  manifest.href = new URL("manifest.webmanifest", assets).href;
-  document.head.append(manifest);
-  const installer = document.createElement("script");
-  installer.src = new URL("pwa.js", assets).href;
-  document.head.append(installer);
-}
 const signupForm =
   "https://docs.google.com/forms/d/e/1FAIpQLSdmbYJryrzkF9qht0QmTEimTmsWgGbzD1g58VQl4cZaGR6lBQ/viewform?usp=header";
 const pilotApps = [
@@ -221,9 +212,49 @@ ${error}${button("send", t("أرسل رابط التأكيد", "Send verificatio
   if (signup) syncFloaters();
 }
 function addReleasedApps() {
+  const released = [
+    {
+      slug: "zad-al-muslim",
+      name: ["زاد المسلم", "Zad Al-Muslim"],
+      copy: ["القرآن وأدوات يومية", "Quran and daily tools"],
+      store:
+        "https://play.google.com/store/apps/details?id=io.github.solimananas.twa",
+      website: "https://solimananas.github.io/Tasbee7/",
+    },
+    {
+      slug: "diwan",
+      name: ["ديوان", "Diwan"],
+      copy: ["مكتبة الشعر العربي", "Arabic poetry library"],
+      website: "https://diwanlibrary.com/",
+    },
+    {
+      slug: "smartcare",
+      name: ["سمارت كير", "SmartCare"],
+      copy: ["التعلّم السريري", "Clinical learning"],
+      store:
+        "https://play.google.com/store/apps/details?id=io.github.solimananas.smartcare",
+      website: "https://solimananas.github.io/SmartCare/",
+    },
+  ];
+  const visit = (url, label, name) =>
+    `<a href="${url}" aria-label="${name}: ${label}">${label}</a>`;
   main.insertAdjacentHTML(
     "beforeend",
-    `<aside id="released"><h2>${t("تطبيقات متاحة الآن", "Already released")}</h2><div><section>${appIcon("zad-al-muslim")}<b>${t("زاد المسلم", "Zad-Al-Muslim")}</b><small>${t("القرآن وأدوات يومية", "Quran and daily tools")}</small></section><section>${appIcon("smartcare")}<b>SmartCare</b><small>${t("التعلّم السريري", "Clinical learning")}</small></section></div></aside>`,
+    `<aside id="released" aria-labelledby="released-heading">
+      <h2 id="released-heading">${t("تطبيقات متاحة الآن", "Already released")}</h2>
+      <div class="released-grid">${released
+        .map((app) => {
+          const name = loc(app.name);
+          return `<section>
+            ${appIcon(app.slug)}<b>${name}</b><small>${loc(app.copy)}</small>
+            <div class="released-links">
+              ${app.store ? visit(app.store, "Google Play", name) : ""}
+              ${visit(app.website, t("الموقع", "Website"), name)}
+            </div>
+          </section>`;
+        })
+        .join("")}</div>
+    </aside>`,
   );
 }
 const draft = { address: "", consent: false, future: false, trap: "" };

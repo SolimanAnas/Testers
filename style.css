@@ -612,19 +612,43 @@ aside h2 {
   margin: 0 0 10px;
   color: var(--soft);
 }
-aside div {
+.released-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+  gap: 10px;
 }
-aside section {
+.released-grid section {
   margin: 0;
-  padding: 3px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(17, 23, 50, 0.5);
 }
-aside section + section {
-  border-inline-start: 1px solid var(--line);
-}
-aside small {
+.released-grid small {
   display: block;
+}
+.released-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 8px;
+}
+.released-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13px;
+  text-decoration: none;
+}
+.released-links a:hover,
+.released-links a:focus-visible {
+  border-color: #67e8f9;
+  text-decoration: underline;
 }
 @media (max-width: 430px) {
   .tile b {
