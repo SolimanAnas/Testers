@@ -10,6 +10,10 @@ Private local prototype for recruiting Google Play testers. Use fictional addres
 
 [View the desktop screenshot](screenshots/home.png)
 
+## Google Forms pilot
+
+The GitHub Pages landing page keeps the bilingual animated hero and app cards. Its signup button opens the Google Form. GitHub Pages does not submit or store email addresses, run the mock server, or control verification. The private local demo below is unchanged.
+
 ## Run
 
 From this folder with Node 24.22 or later, run `npm start`. No runtime packages are required. Open http://127.0.0.1:3000/ or http://127.0.0.1:3000/diwan?utm_source=youtube&utm_campaign=duel . The literal loopback host is required. For overrides copy .env.example to .env and run `node --env-file=.env server.mjs`.
