@@ -4,8 +4,8 @@ Private local prototype for recruiting Google Play testers. Use fictional addres
 
 ## Preview
 
-| Arabic | English |
-| --- | --- |
+| Arabic                                                                        | English                                                                |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | ![Arabic signup page with right-to-left app selection](screenshots/ar390.png) | ![English signup page with the three beta apps](screenshots/en390.png) |
 
 [View the desktop screenshot](screenshots/home.png)
