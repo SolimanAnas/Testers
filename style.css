@@ -140,20 +140,20 @@ legend,
 }
 .tile {
   position: relative;
+  display: flex;
   flex-direction: column;
   border: 1px solid var(--line);
   background: rgb(255 255 255 / 0.03);
   border-radius: 16px;
   padding: 18px 3px 11px;
   gap: 1px;
-  cursor: pointer;
   text-align: center;
   transition:
     border-color 0.2s,
     background-color 0.2s,
     transform 0.2s;
 }
-.tile:hover,
+label.tile:hover,
 .tile:has(:checked) {
   background: rgb(139 92 246 / 0.12);
   border-color: var(--violet);
@@ -163,7 +163,10 @@ legend,
     inset 0 0 0 1px var(--violet),
     0 10px 30px -14px rgb(139 92 246 / 0.9);
 }
-.tile:active {
+label.tile {
+  cursor: pointer;
+}
+label.tile:active {
   transform: scale(0.97);
 }
 .tile input {
@@ -323,7 +326,7 @@ footer button {
   max-width: 820px;
 }
 .hero h1 {
-  font-size: clamp(36px, 7.2vw, 76px);
+  font-size: clamp(34px, 6.4vw, 68px);
   font-weight: 800;
   line-height: 1.32;
   margin: 18px 0 14px;
@@ -336,8 +339,8 @@ footer button {
   display: inline-block;
 }
 .rotator {
-  display: inline-grid;
-  vertical-align: bottom;
+  display: grid;
+  justify-items: center;
   padding-bottom: 0.08em;
 }
 .rot {
