@@ -3,11 +3,44 @@ const $ = (s) => /** @type {any} */ (document.querySelector(s)),
   main = $("main"),
   q = new URLSearchParams(location.search),
   path = location.pathname;
+const assets = new URL(".", import.meta.url);
+const pagesPilot = assets.pathname === "/Testers/";
+if (!pagesPilot) {
+  const manifest = document.createElement("link");
+  manifest.rel = "manifest";
+  manifest.href = new URL("manifest.webmanifest", assets).href;
+  document.head.append(manifest);
+  const installer = document.createElement("script");
+  installer.src = new URL("pwa.js", assets).href;
+  document.head.append(installer);
+}
+const signupForm =
+  "https://docs.google.com/forms/d/e/1FAIpQLSdmbYJryrzkF9qht0QmTEimTmsWgGbzD1g58VQl4cZaGR6lBQ/viewform?usp=header";
+const pilotApps = [
+  {
+    slug: "diwan",
+    name: ["ديوان", "Diwan"],
+    copy: ["سجال شعري تفاعلي", "Duel in poetry"],
+  },
+  {
+    slug: "neon-rail",
+    name: ["نيون ريل", "Neon Rail"],
+    copy: ["تفادَ الحواجز", "Dodge walls at speed"],
+  },
+  {
+    slug: "number-clash",
+    name: ["تحدي الأرقام", "Number Clash"],
+    copy: ["مبارزة حسابية", "Duel in mental math"],
+  },
+];
+const iconSrc = (slug) =>
+  new URL(`icons/${slug}.${slug === "number-clash" ? "svg" : "png"}`, assets)
+    .href;
 let en = q.get("lang") === "en",
   action = path === "/privacy" ? "withdraw" : "signup";
 const t = (ar, eng) => (en ? eng : ar),
   loc = (a) => a[+en],
-  apps = await fetch("/catalog").then((r) => r.json()),
+  apps = pagesPilot ? pilotApps : await fetch("/catalog").then((r) => r.json()),
   featured = apps.find((a) => "/" + a.slug === path);
 let selected = featured && featured.mode !== "closed" ? [featured.slug] : [],
   result,
@@ -27,7 +60,7 @@ const post = async (route, extra = {}) =>
       }),
     })
   ).json();
-if (path === "/" || featured)
+if (!pagesPilot && (path === "/" || featured))
   post("visit", { apps: featured ? [featured.slug] : apps.map((a) => a.slug) });
 const svg = (body, size = 20) =>
   `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
@@ -39,7 +72,7 @@ const envelope = svg(
   '<rect x="2" y="4" width="20" height="16" rx="4"/><path d="m3 6 9 7 9-7"/>',
 );
 const appIcon = (slug) =>
-  `<img class="app-icon" alt="" src="/icons/${slug}.${slug === "number-clash" ? "svg" : "png"}">`;
+  `<img class="app-icon" alt="" src="${iconSrc(slug)}">`;
 const button = (id, text) =>
   `<button class="primary" id="${id}">${text}</button>`;
 const title = (head, sub) => `<section><h1>${head}</h1><p>${sub}</p></section>`;
@@ -50,7 +83,17 @@ function render() {
   root.lang = en ? "en" : "ar";
   root.dir = en ? "ltr" : "rtl";
   $("#switch").innerHTML = globe + t("English", "العربية");
-  $("#brand").href = "/?lang=" + root.lang;
+  $("#brand").href = new URL("?lang=" + root.lang, assets).href;
+  if (pagesPilot) {
+    $("footer").textContent = t(
+      "تُجمع التسجيلات عبر نماذج Google.",
+      "Signups are collected through Google Forms.",
+    );
+    main.innerHTML = `<article id="apps"><h2>${t("التطبيقات المتاحة للاختبار", "Apps you can test")}</h2><div class="tiles">${apps.map((a) => `<div class="tile">${appIcon(a.slug)}<b>${loc(a.name)}</b><small>${loc(a.copy)}</small></div>`).join("")}</div><p>${t("اختر التطبيقات في نموذج Google باستخدام الحساب الذي تستخدمه في متجر Play.", "Choose your apps in the Google Form using your Google Play account.")}</p><a class="primary" id="pilot-signup" href="${signupForm}">${t("افتح نموذج التسجيل", "Open signup form")}</a></article>`;
+    addReleasedApps();
+    showHero();
+    return;
+  }
   $("footer").innerHTML =
     `<a href="/privacy?lang=${root.lang}">${t("الخصوصية والانسحاب وحذف البيانات", "Privacy, withdrawal & deletion")}</a> · ${t("نسخة محلية تجريبية", "Local demo")}</br><button id="copy">${t("انسخ الرابط وافتحه في Chrome", "Copy link to open in Chrome")}</button>`;
   if (path === "/verify") $("#copy").remove();
@@ -173,13 +216,15 @@ ${error}${button("send", t("أرسل رابط التأكيد", "Send verificatio
         }),
     );
   } else $("#action").value = action;
-  if (signup)
-    main.insertAdjacentHTML(
-      "beforeend",
-      `<aside id="released"><h2>${t("تطبيقات متاحة الآن", "Already released")}</h2><div><section>${appIcon("zad-al-muslim")}<b>${t("زاد المسلم", "Zad-Al-Muslim")}</b><small>${t("القرآن وأدوات يومية", "Quran and daily tools")}</small></section><section>${appIcon("smartcare")}<b>SmartCare</b><small>${t("التعلّم السريري", "Clinical learning")}</small></section></div></aside>`,
-    );
+  if (signup) addReleasedApps();
   $("form").onsubmit = submit;
   if (signup) syncFloaters();
+}
+function addReleasedApps() {
+  main.insertAdjacentHTML(
+    "beforeend",
+    `<aside id="released"><h2>${t("تطبيقات متاحة الآن", "Already released")}</h2><div><section>${appIcon("zad-al-muslim")}<b>${t("زاد المسلم", "Zad-Al-Muslim")}</b><small>${t("القرآن وأدوات يومية", "Quran and daily tools")}</small></section><section>${appIcon("smartcare")}<b>SmartCare</b><small>${t("التعلّم السريري", "Clinical learning")}</small></section></div></aside>`,
+  );
 }
 const draft = { address: "", consent: false, future: false, trap: "" };
 function save() {
@@ -282,7 +327,7 @@ function showHero() {
 <div class="floaters">${apps
     .map(
       (a) =>
-        `<button type="button" class="floater" data-app="${a.slug}" aria-pressed="false" ${a.mode === "closed" ? "disabled" : ""}><span class="float-bob"><span class="float-card"><img class="float-icon" alt="" src="/icons/${a.slug}.${a.slug === "number-clash" ? "svg" : "png"}"><span class="float-name">${loc(a.name)}</span></span></span></button>`,
+        `<button type="button" class="floater" data-app="${a.slug}" ${pagesPilot ? "" : 'aria-pressed="false"'} ${a.mode === "closed" ? "disabled" : ""}><span class="float-bob"><span class="float-card"><img class="float-icon" alt="" src="${iconSrc(a.slug)}"><span class="float-name">${loc(a.name)}</span></span></span></button>`,
     )
     .join("")}</div>
 <button class="pill reveal" data-go="apps"><span class="chip">${t("تجريبي", "Beta")}</span>${t("نبحث عن مختبرين الآن", "Now recruiting testers")}${svg('<path d="M9 6l6 6-6 6"/>', 14)}</button>
@@ -307,17 +352,22 @@ function showHero() {
           behavior: reduceMotion.matches ? "auto" : "smooth",
         });
         if (b.dataset.go === "apps")
-          target.querySelector("input:not(:disabled)")?.focus({
-            preventScroll: true,
-          });
+          target
+            .querySelector(
+              pagesPilot ? "#pilot-signup" : "input:not(:disabled)",
+            )
+            ?.focus({
+              preventScroll: true,
+            });
       }),
   );
-  hero
-    .querySelectorAll(".floater")
-    .forEach(
-      (f) =>
-        (f.onclick = () => $(`.tile input[value="${f.dataset.app}"]`)?.click()),
-    );
+  hero.querySelectorAll(".floater").forEach(
+    (f) =>
+      (f.onclick = () => {
+        if (pagesPilot) hero.querySelector(".cta").click();
+        else $(`.tile input[value="${f.dataset.app}"]`)?.click();
+      }),
+  );
   if (!reduceMotion.matches) animateHero(hero, names.length);
 }
 function animateHero(hero, count) {
